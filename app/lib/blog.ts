@@ -22,7 +22,7 @@ export type BlocoPost =
   | { tipo: "titulo"; texto: string; nivel: 2 | 3 }
   | { tipo: "texto"; html: string }
   | { tipo: "paragrafo"; texto: string }
-  | { tipo: "imagem"; url: string; alt: string; legenda: string; largura: "total" | "media" }
+  | { tipo: "imagem"; url: string; urlCelular?: string; alt: string; legenda: string; largura: "total" | "media" }
   | { tipo: "citacao"; texto: string; autor: string }
   | { tipo: "destaque"; texto: string; tom: "atencao" | "dica" }
   | { tipo: "botao"; texto: string; acao: "whatsapp" | "link"; url: string; mensagem: string }
@@ -111,7 +111,15 @@ export function lerBlocos(post: PostPublico): BlocoPost[] {
         if (url) {
           // formato antigo não tinha descrição: a legenda era o texto alternativo
           const alt = typeof b.alt === "string" ? texto(b.alt) : texto(b.legenda);
-          blocos.push({ tipo: "imagem", url, alt, legenda: texto(b.legenda), largura: b.largura === "media" ? "media" : "total" });
+          const urlCelular = linkSeguro(texto(b.urlCelular), false);
+          blocos.push({
+            tipo: "imagem",
+            url,
+            ...(urlCelular && { urlCelular }),
+            alt,
+            legenda: texto(b.legenda),
+            largura: b.largura === "media" ? "media" : "total",
+          });
         }
         break;
       }

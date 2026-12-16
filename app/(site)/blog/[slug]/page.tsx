@@ -36,8 +36,11 @@ function Bloco({ bloco }: { bloco: BlocoPost }) {
     case "imagem":
       return (
         <figure className={bloco.largura === "media" ? "mx-auto sm:w-2/3" : undefined}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={bloco.url} alt={bloco.alt} loading="lazy" className="w-full rounded-xl" />
+          {/* imagem própria do celular, quando o CRM manda uma; 639px = abaixo do sm do Tailwind */}
+          <picture>
+            {bloco.urlCelular && <source media="(max-width: 639px)" srcSet={bloco.urlCelular} />}
+            <img src={bloco.url} alt={bloco.alt} loading="lazy" className="w-full rounded-xl" />
+          </picture>
           {bloco.legenda && (
             <figcaption className="mt-2 text-center text-sm text-ink-soft">{bloco.legenda}</figcaption>
           )}
